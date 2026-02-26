@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.readiness-progress {
+  stroke-dashoffset: var(--circle-circumference);
+  animation: readiness-circle-fill 1.2s ease-out forwards;
+}
+
+@keyframes readiness-circle-fill {
+  to {
+    stroke-dashoffset: var(--circle-target);
+  }
+}
