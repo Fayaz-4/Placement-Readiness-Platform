@@ -11,6 +11,11 @@ import {
 import { NavLink, Navigate, Outlet, Route, Routes, useNavigate } from "react-router-dom";
 import { Card, CardContent } from "./components/ui/card";
 import DashboardPage from "./pages/DashboardPage";
+import HistoryPage from "./pages/HistoryPage";
+import PracticePage from "./pages/PracticePage";
+import ResultsPage from "./pages/ResultsPage";
+import ShipGatePage from "./pages/ShipGatePage";
+import TestChecklistPage from "./pages/TestChecklistPage";
 
 const primaryColor = "hsl(245 58% 51%)";
 
@@ -142,10 +147,17 @@ function App() {
       <Route path="/app" element={<DashboardLayout />}>
         <Route index element={<Navigate to="dashboard" replace />} />
         <Route path="dashboard" element={<DashboardPage />} />
-        <Route path="practice" element={<PagePlaceholder title="Practice" />} />
-        <Route path="assessments" element={<PagePlaceholder title="Assessments" />} />
-        <Route path="resources" element={<PagePlaceholder title="Resources" />} />
+        <Route path="practice" element={<PracticePage />} />
+        <Route path="assessments" element={<ResultsPage />} />
+        <Route path="resources" element={<HistoryPage />} />
         <Route path="profile" element={<PagePlaceholder title="Profile" />} />
+      </Route>
+      <Route path="/results" element={<DashboardLayout />}>
+        <Route index element={<ResultsPage />} />
+      </Route>
+      <Route path="/prp" element={<DashboardLayout />}>
+        <Route path="07-test" element={<TestChecklistPage />} />
+        <Route path="08-ship" element={<ShipGatePage />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
